@@ -17,8 +17,35 @@ void logic(
   TOP_TYPE_O*         	  res_o   // res_o[n:0], carry=res_o[n]=0
 )
 {
-
-  
-
+  switch (opc_i->sig)
+  {
+  case  NOTX:
+    res_o->sig = ~x_i->sig;
+    break;
+  case  NOTY:
+    res_o->sig = ~y_i->sig;
+    break;
+  case  OR:
+    res_o->sig = x_i->sig | y_i->sig;
+    break;
+  case  AND:
+    res_o->sig = x_i->sig & y_i->sig;
+    break;
+  case  XOR:
+    res_o->sig = x_i->sig ^ y_i->sig;
+    break;
+  case  NOR:
+    res_o->sig = ~(x_i->sig | y_i->sig);
+    break;
+  case  NAND:
+    res_o->sig = ~(x_i->sig & y_i->sig);
+    break;
+  case  XNOR:
+    res_o->sig = ~(x_i->sig ^ y_i->sig);
+    break;
+  default:
+    res_o->sig = 0;
+    break;
+  }
 }
 
