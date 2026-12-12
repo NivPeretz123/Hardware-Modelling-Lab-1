@@ -6,6 +6,9 @@
 #include "../header/generic.h"
 #endif
 
+#ifndef GET_BIT
+#define GET_BIT(val, n) ((((uint64_t)(val)) >> (n)) & 1U)
+#endif
 
 void shifter(
 	//Input
@@ -17,7 +20,28 @@ void shifter(
   TOP_TYPE_O*         	  res_o     // res_o[n:0], carry=res_o[n]
 )
 {
+  /* q = Y[k-1,..,0] when k = log2(TOP_WIDTH_I) */
+  uint32_t q_v = y_i->sig & SHIFT_MASK;
+  /* c = hold the Carry (in SHR for example) */
+  uint8_t c_v = 0;
+
+  switch (opc_i->sig)
+  {
+  case SHL:
+    res_o->sig = ((uint64_t)x_i->sig) << q_v;
+    break;
+
+  case SHR:
+    c_v = q_v > 0 ? GET_BIT(x_i->sig, q_v - 1) : 0;
+    res_o->sig = ((uint64_t)x_i->sig) >> q_v | ((uint64_t)c_v << TOP_WIDTH_I);
+    break;
+
+  case RLA:
+    res_o->sig = ((uint64_t)x_i->sig) << 1;
+    break;
   
-	
-	
+  default:
+    res_o->sig = 0;
+    break;
+  }
 }
