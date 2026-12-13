@@ -19,4 +19,4 @@ include_directories(
 )
 
 # 3. Create the executable using the automatically gathered files
-add_executable(CLion ${SOURCE_FILES})
+add_executable(CLion HLM/tb.c)
