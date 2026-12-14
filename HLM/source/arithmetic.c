@@ -17,7 +17,33 @@ void arithmetic(
   TOP_TYPE_O*         	  res_o   // res_o[n:0], carry=res_o[n]
 )
 {
+	/*
+	 *multiplying 32 bit number by 32 bit number can produce a 64 bit number,
+	 * so we want to work with 64 bits, avoid loosing bits in the process and saving the carry as well,
+	 * and then take only the rightmost n + 1 bits
+	 */
+	uint64_t x_v = x_i->sig;
+	uint64_t y_v = y_i->sig;
+	uint64_t rez_v= 0; //default
 
-  
+	switch (opc_i->sig)
+	{
+		case  ADD:
+			rez_v= x_v + y_v;
+			break;
+		case  SUB:
+			rez_v= x_v - y_v;
+			break;
+		case  MUL:
+			rez_v= x_v * y_v;
+			break;
+		case  NEG:
+			rez_v= 0 - x_v;
+			break;
 
+		default:
+			break;
+	}
+	//extracting the rightmost n + 1 bits of the result
+	res_o->sig = rez_v& (TOP_MSBMASK_O | TOP_MASK_I);
 }
