@@ -18,31 +18,32 @@ void arithmetic(
 )
 {
 	/*
-	 *multiplying 32 bit number by 32 bit number can produce a 64 bit number
-	 * so we want to work with 64 bits and then take only the rightmost n + 1 bits
+	 *multiplying 32 bit number by 32 bit number can produce a 64 bit number,
+	 * so we want to work with 64 bits, avoid loosing bits in the process and saving the carry as well,
+	 * and then take only the rightmost n + 1 bits
 	 */
 	uint64_t x_v = x_i->sig;
-	uint64_t y_v  = y_i->sig;
-	uint64_t res = 0;
+	uint64_t y_v = y_i->sig;
+	uint64_t rez_v= 0; //default
 
 	switch (opc_i->sig)
 	{
 		case  ADD:
-			res = x_v + y_v;
+			rez_v= x_v + y_v;
 			break;
 		case  SUB:
-			res = x_v - y_v;
+			rez_v= x_v - y_v;
 			break;
 		case  MUL:
-			res = x_v * y_v;
+			rez_v= x_v * y_v;
 			break;
 		case  NEG:
-			res = 0 - x_v;
+			rez_v= 0 - x_v;
 			break;
 
 		default:
 			break;
 	}
 	//extracting the rightmost n + 1 bits of the result
-		res_o->sig = res & (TOP_MSBMASK_O | TOP_MASK_I);
-	}
+	res_o->sig = rez_v& (TOP_MSBMASK_O | TOP_MASK_I);
+}
