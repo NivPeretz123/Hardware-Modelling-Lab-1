@@ -13,18 +13,18 @@
 #define TOP_TYPE_I       		logic16
 #define TOP_WIDTH_I      		16
 #define TOP_MASK_I       		0xFFFF
-#define TOP_MSBMASK_I           0x8000
-#define SHIFT_MASK              0xF        // SHIFT_MASK=TOP_WIDTH_I-1
+#define TOP_MSBMASK_I       0x8000
+#define SHIFT_MASK          0xF        // SHIFT_MASK=TOP_WIDTH_I-1
 
 #define TOP_TYPE_O       		logic17
 #define TOP_WIDTH_O      		17
-#define TOP_MSBMASK_O           0x10000
+#define TOP_MSBMASK_O       0x10000
 
-#define TOP_OPC_TYPE       	    logic5
-#define TOP_OPC_WIDTH      	    5
-#define TOP_OPC_MASK       	    0x1F
+#define TOP_OPC_TYPE       	logic5
+#define TOP_OPC_WIDTH      	5
+#define TOP_OPC_MASK       	0x1F
 
-#define BIT                     1
+#define BIT                 1
 /*******************************************************************************
                                     ALU ISA
 *******************************************************************************/
