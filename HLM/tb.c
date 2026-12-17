@@ -7,7 +7,7 @@
 #define TRUTHTABLE_LINES  32
 #define OPC_NUM  16
 
-const char* list_file_path = "C:\\TestPrograms\\CLion\\output\\list.txt";
+const char* list_file_path = "..\\output\\list.txt";
 
 int main() {
 

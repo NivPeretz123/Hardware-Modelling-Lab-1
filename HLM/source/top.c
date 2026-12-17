@@ -102,6 +102,7 @@ void top(
 
     case MANAGEMENT_SEL:
       alures_w.sig = management_res_w.sig;
+      break;
 
     default:
       // In case of wrong submodule mask - return 0
