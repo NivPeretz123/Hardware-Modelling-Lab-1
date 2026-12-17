@@ -3,6 +3,7 @@
 #include "arithmetic.c"
 #include "logic.c"
 #include "shifter.c"
+#include "management.c"
 
 /*******************************************************************************
                                 Top module
@@ -42,6 +43,9 @@ void top(
   TOP_TYPE_I logic_x_w;
   TOP_TYPE_I logic_y_w;
   TOP_TYPE_O logic_res_w;
+  TOP_TYPE_I management_x_w;
+  TOP_TYPE_I management_y_w;
+  TOP_TYPE_O management_res_w;
   TOP_TYPE_O alures_w;
 
   // Flow Control: Set submodules input Masks according to the opcode type
@@ -51,6 +55,8 @@ void top(
   shifter_y_w.sig = (opc_i->sig & ALU_MODULE_MASK) == SHIFTER_SEL ? TOP_MASK_I : 0;
   logic_x_w.sig = (opc_i->sig & ALU_MODULE_MASK) == LOGIC_SEL ? TOP_MASK_I : 0;
   logic_y_w.sig = (opc_i->sig & ALU_MODULE_MASK) == LOGIC_SEL ? TOP_MASK_I : 0;
+  management_x_w.sig = (opc_i->sig & ALU_MODULE_MASK) == MANAGEMENT_SEL ? TOP_MASK_I : 0;
+  management_y_w.sig = (opc_i->sig & ALU_MODULE_MASK) == MANAGEMENT_SEL ? TOP_MASK_I : 0;
 
   // AND input Masks with the ALU inputs:
   arithmetic_x_w.sig &= x_i->sig;
@@ -59,6 +65,8 @@ void top(
   shifter_y_w.sig &= y_i->sig;
   logic_x_w.sig &= x_i->sig;
   logic_y_w.sig &= y_i->sig;
+  management_x_w.sig &= x_i->sig;
+  management_y_w.sig &= y_i->sig;
 
   // Call ALU Submodules, pass the ALU inputs to all of the ALU submodules
   arithmetic(&arithmetic_x_w,
@@ -73,6 +81,10 @@ void top(
           &shifter_y_w,
           opc_i,
           &shifter_res_w);
+  management(&management_x_w,
+             &management_y_w,
+             opc_i,
+             &management_res_w);
 
   // Mux the output lines according to opc_i->sig[4:3]
   switch (ALU_MODULE_MASK & opc_i->sig) {
@@ -87,6 +99,9 @@ void top(
     case SHIFTER_SEL:
       alures_w.sig = shifter_res_w.sig;
       break;
+
+    case MANAGEMENT_SEL:
+      alures_w.sig = management_res_w.sig;
 
     default:
       // In case of wrong submodule mask - return 0

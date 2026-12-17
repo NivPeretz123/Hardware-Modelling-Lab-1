@@ -28,10 +28,10 @@ void management(
     TOP_TYPE_I x_nibble_w = { .sig = 0 };
 
 
-    for (uint8_t index_v = num_of_nibbles_v; index_v >= (num_of_nibbles_v / 2); index_v--){
+    for (uint8_t index_v = num_of_nibbles_v - 1; index_v >= (num_of_nibbles_v / 2); index_v--){
         y_nibble_w.sig = GET_NIBBLE(y_i->sig, index_v);
         x_nibble_w.sig = GET_NIBBLE(x_i->sig, index_v);
-        res_w.sig = (res_w.sig << (2 * NIBBLE_BITS)) |  (y_nibble_w << NIBBLE_BITS) | x_nibble_w;
+        res_w.sig = (res_w.sig << (2 * NIBBLE_BITS)) |  (y_nibble_w.sig << NIBBLE_BITS) | x_nibble_w.sig;
     }
 
     res_o->sig = res_w.sig;
