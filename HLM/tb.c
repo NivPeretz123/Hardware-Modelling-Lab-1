@@ -5,9 +5,9 @@
 #include "source/top.c"
 
 #define TRUTHTABLE_LINES  32
-#define OPC_NUM  15
+#define OPC_NUM  16
 
-const char* list_file_path = "..\\output\\list.txt";
+const char* list_file_path = "C:\\TestPrograms\\CLion\\output\\list.txt";
 
 int main() {
 
@@ -28,7 +28,7 @@ int main() {
 
 	uint32_t input_data = 256;
 	unsigned char input_opc[OPC_NUM] = {
-		ADD, SUB, MUL, NEG, SHL, SHR, RLA, NOTX, NOTY, OR, AND, XOR, NOR, NAND, XNOR
+		ADD, SUB, MUL, NEG, SHL, SHR, RLA, NOTX, MERGEHN, NOTY, RRA, AND, MERGEHN, NOR, NAND, MERGEHN
 	};
     
     char* tb_signame[TB_SIG_NUM] = 
@@ -45,14 +45,14 @@ int main() {
     
     int64_t tb_sig[TB_SIG_NUM][6] =
     {
-      {0, TOP_WIDTH_I, HEX_FORMAT},
-      {0, TOP_WIDTH_I, HEX_FORMAT},
-      {0, TOP_OPC_WIDTH, DEC_FORMAT},
-      {0, TOP_WIDTH_O, HEX_FORMAT},
-      {0, BIT, BIN_FORMAT},
-      {0, BIT, BIN_FORMAT},
-	  {0, BIT, BIN_FORMAT},
-	  {0, BIT, BIN_FORMAT},
+      {0, TOP_WIDTH_I, HEX_FORMAT},			// x_i
+      {0, TOP_WIDTH_I, HEX_FORMAT},			// y_i
+      {0, TOP_OPC_WIDTH, DEC_FORMAT},		// opc_i
+      {0, TOP_WIDTH_O, HEX_FORMAT},			// alures_o
+      {0, BIT, BIN_FORMAT},							// Cflag_o
+      {0, BIT, BIN_FORMAT},							// Nflag_o
+			{0, BIT, BIN_FORMAT},							// Zflag_o
+			{0, BIT, BIN_FORMAT},							// Vflag_o
     };
     //===============================================================================================
     //                              Test-Bench body part
@@ -61,8 +61,8 @@ int main() {
     sim_circuit_io_names(tb_sig, tb_signame, TB_SIG_NUM, flist_ptr);
 
     for(int i=0, line=0 ; line<TRUTHTABLE_LINES; input_data++, line++){
-      x_i.sig = input_data;
-      y_i.sig = TRUTHTABLE_LINES - 1 - input_data;
+      x_i.sig = TRUTHTABLE_LINES - 1 - input_data;
+      y_i.sig = input_data;
       opc_i.sig = input_opc[i++] & TOP_OPC_MASK;
       if (i >= OPC_NUM) i=0;
 

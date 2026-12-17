@@ -39,6 +39,11 @@ void shifter(
   case RLA:
     res_o->sig = ((uint64_t)x_i->sig) << 1;
     break;
+
+  case RRA:
+    c_v = GET_BIT(x_i->sig, 0);
+    res_o->sig = ((uint64_t)x_i->sig) >> 1 | ((uint64_t)c_v << TOP_WIDTH_I);
+    break;
   
   default:
     res_o->sig = 0;
